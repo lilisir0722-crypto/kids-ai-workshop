@@ -7,6 +7,7 @@ from sqlalchemy import select
 from app.db import Base, SessionLocal, engine
 from app.models import Child, Family
 from app.routers.lessons import router as lessons_router
+from app.routers.sessions import router as sessions_router
 
 
 def seed() -> None:
@@ -32,6 +33,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(title="Kids AI Workshop API", version="0.1.0", lifespan=lifespan)
 
 app.include_router(lessons_router)
+app.include_router(sessions_router)
 
 app.add_middleware(
     CORSMiddleware,
