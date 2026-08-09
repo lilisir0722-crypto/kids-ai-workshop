@@ -1,9 +1,35 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import select
 
+from app.db import Base, SessionLocal, engine
+from app.models import Child, Family
 from app.routers.lessons import router as lessons_router
 
-app = FastAPI(title="Kids AI Workshop API", version="0.1.0")
+
+def seed() -> None:
+    Base.metadata.create_all(bind=engine)
+    db = SessionLocal()
+    try:
+        if db.scalars(select(Child)).first() is None:
+            fam = Family(parent_name="体验家长")
+            db.add(fam)
+            db.flush()
+            db.add(Child(family_id=fam.id, display_name="乐乐"))
+            db.commit()
+    finally:
+        db.close()
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    seed()
+    yield
+
+
+app = FastAPI(title="Kids AI Workshop API", version="0.1.0", lifespan=lifespan)
 
 app.include_router(lessons_router)
 
