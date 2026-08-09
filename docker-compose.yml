@@ -1,0 +1,20 @@
+# Browser calls the API on the host at localhost:8000 (port published below).
+# NEXT_PUBLIC_* is baked at web build time for client-side fetches.
+services:
+  api:
+    build:
+      context: ./apps/api
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: ./apps/web
+      args:
+        NEXT_PUBLIC_API_BASE: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    environment:
+      NEXT_PUBLIC_API_BASE: http://localhost:8000
