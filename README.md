@@ -16,9 +16,11 @@ Monorepo for a **小学 AI 主题创作课** MVP: a ReadingABC-style learning pr
 
 ## Run the API
 
+Requires **Python 3.11+** (on this machine use `python3.12` if `python3` is older).
+
 ```bash
 cd apps/api
-python -m venv .venv
+python3.12 -m venv .venv   # or: python3.11 -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 uvicorn app.main:app --reload --port 8000
