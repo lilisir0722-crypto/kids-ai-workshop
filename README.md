@@ -12,7 +12,24 @@ Monorepo for a **小学 AI 主题创作课** MVP: a ReadingABC-style learning pr
 | Path | Role |
 |------|------|
 | `apps/api` | FastAPI backend — lessons, progress, generation, works |
-| `apps/web` | Next.js frontend — landing, lesson flow, share & parent pages (added in later tasks) |
+| `apps/web` | Next.js frontend — landing, lesson flow, share & parent pages |
+
+## MVP demo path
+
+1. **Start the stack** — either Docker or local processes:
+   - **Docker:** from repo root, `docker compose up --build`. API is published on **http://localhost:8000**; web on **http://localhost:3000**. The web image is built with `NEXT_PUBLIC_API_BASE=http://localhost:8000` so the browser calls the host-mapped API port (not `http://api:8000`).
+   - **Local:** run API and web in two terminals (see below).
+2. Open [http://localhost:3000](http://localhost:3000) (`/`).
+3. Start the free trial lesson **lesson_01** and complete all four stages (teach → practice → generate → reflect).
+4. Open the **share link** for the saved work (`/work/[id]`).
+5. Open [http://localhost:3000/parent](http://localhost:3000/parent) to see the parent summary (built / practiced / reflection).
+
+**API smoke test** (expects API on port 8000):
+
+```bash
+./scripts/smoke.sh
+# or: API_BASE=http://127.0.0.1:8000 ./scripts/smoke.sh
+```
 
 ## Run the API
 
@@ -33,14 +50,13 @@ curl http://localhost:8000/health
 # {"ok":true}
 ```
 
-The API allows CORS from `http://localhost:3000` for the web app.
+The API allows CORS from `http://localhost:3000` and `http://127.0.0.1:3000` for the web app.
 
 ## Run the web app
 
-The Next.js app lives under `apps/web` (scaffolded in a later plan task). Once present:
-
 ```bash
 cd apps/web
+cp .env.example .env.local   # optional; defaults match local API
 npm install
 npm run dev
 ```
