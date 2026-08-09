@@ -1,26 +1,115 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sand: #e8d5b5;
+  --sand-deep: #d4b98a;
+  --sea: #1f6f7a;
+  --sea-deep: #0f4c56;
+  --foam: #b8e0e8;
+  --leaf: #3a6b4a;
+  --leaf-bright: #5a9a68;
+  --ink: #1a2e28;
+  --paper: #f7f0e4;
+  --sun: #f0c14a;
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sand: var(--sand);
+  --color-sand-deep: var(--sand-deep);
+  --color-sea: var(--sea);
+  --color-sea-deep: var(--sea-deep);
+  --color-foam: var(--foam);
+  --color-leaf: var(--leaf);
+  --color-leaf-bright: var(--leaf-bright);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-sun: var(--sun);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateX(0);
   }
+  50% {
+    transform: translateX(12px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wave-shift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 80px 0;
+  }
+}
+
+.animate-drift {
+  animation: drift 8s ease-in-out infinite;
+}
+
+.animate-rise {
+  animation: rise 0.8s ease-out both;
+}
+
+.animate-rise-delay {
+  animation: rise 0.8s ease-out 0.15s both;
+}
+
+.animate-rise-delay-2 {
+  animation: rise 0.8s ease-out 0.3s both;
+}
+
+.island-sky {
+  background:
+    radial-gradient(ellipse 80% 50% at 70% 15%, var(--sun) 0%, transparent 45%),
+    linear-gradient(
+      180deg,
+      #7ec8d4 0%,
+      var(--foam) 38%,
+      var(--sea) 62%,
+      var(--sea-deep) 100%
+    );
+}
+
+.island-wave-band {
+  background-image: repeating-linear-gradient(
+    -12deg,
+    transparent,
+    transparent 14px,
+    rgba(255, 255, 255, 0.08) 14px,
+    rgba(255, 255, 255, 0.08) 18px
+  );
+  animation: wave-shift 12s linear infinite;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), "Songti SC", "Noto Serif SC", serif;
 }
