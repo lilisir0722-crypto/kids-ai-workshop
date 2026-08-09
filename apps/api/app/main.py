@@ -9,6 +9,7 @@ from app.models import Child, Family
 from app.routers.generate import router as generate_router
 from app.routers.lessons import router as lessons_router
 from app.routers.sessions import router as sessions_router
+from app.routers.works import router as works_router
 
 
 def seed() -> None:
@@ -36,6 +37,7 @@ app = FastAPI(title="Kids AI Workshop API", version="0.1.0", lifespan=lifespan)
 app.include_router(lessons_router)
 app.include_router(sessions_router)
 app.include_router(generate_router)
+app.include_router(works_router)
 
 app.add_middleware(
     CORSMiddleware,
