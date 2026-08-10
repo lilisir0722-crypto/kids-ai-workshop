@@ -47,3 +47,37 @@ class Work(Base):
     revision_count: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     child: Mapped["Child"] = relationship(back_populates="works")
+
+
+class Creature(Base):
+    """Tide-pool creature released by a child (or seed demo)."""
+
+    __tablename__ = "creatures"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    child_id: Mapped[int | None] = mapped_column(ForeignKey("children.id"), nullable=True)
+    lesson_id: Mapped[str] = mapped_column(String(32), default="lesson_01")
+    owner_name: Mapped[str] = mapped_column(String(64))
+    name: Mapped[str] = mapped_column(String(64))
+    appearance_json: Mapped[str] = mapped_column(Text)
+    clarity_score: Mapped[int] = mapped_column(Integer, default=0)
+    prompt_text: Mapped[str] = mapped_column(Text, default="")
+    is_seed: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
+class GuestSession(Base):
+    __tablename__ = "guest_sessions"
+    token: Mapped[str] = mapped_column(String(64), primary_key=True)
+    child_id: Mapped[int] = mapped_column(ForeignKey("children.id"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
+class Lead(Base):
+    __tablename__ = "leads"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    child_id: Mapped[int | None] = mapped_column(ForeignKey("children.id"), nullable=True)
+    display_name: Mapped[str] = mapped_column(String(64), default="")
+    phone: Mapped[str] = mapped_column(String(32), default="")
+    wechat: Mapped[str] = mapped_column(String(64), default="")
+    source: Mapped[str] = mapped_column(String(64), default="lesson_01")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)

@@ -3,45 +3,39 @@
   "order": 1,
   "free": true,
   "title": "说具体，AI 才懂你",
-  "knowledge_point": "线索越清楚，结果越稳",
+  "knowledge_point": "指令越具体，潮汐池里的它越像你想的",
   "ip": "灵感岛",
   "stages": {
     "teach": {
-      "minutes": 4,
-      "headline": "AI 不是猜心术",
+      "minutes": 8,
+      "headline": "同一 AI，两种说法，游出来的完全不同",
       "bullets": [
-        "你说得越具体，AI 越容易做出你想要的作品",
-        "至少说清：谁、在哪里、在做什么",
-        "加一个特别细节，作品会更像你的"
+        "模糊指令时，AI 不是懂你，是在瞎猜",
+        "改一个特别标记，外形会跟着变——说明 AI 真的用了你的词",
+        "两只里选出更像的，并说出为什么：你是导演，不是只点生成"
       ],
-      "example_bad": "做个故事",
-      "example_good": "一只戴黄帽子的小狐，在灵感岛沙滩上捡发光贝壳"
+      "example_bad": "做一条鱼",
+      "example_good": "叫星灯鳐，青绿身子，特别细长，超长飘带尾巴，尾巴尖会亮一下"
     },
     "practice": {
-      "prompt_hint": "试着把「谁 + 哪里 + 做什么 + 一个细节」写进一句话",
+      "prompt_hint": "写颜色、身子、尾巴——点词或自己写。",
       "slots": ["who", "where", "doing", "detail"],
       "slot_labels": {
-        "who": "谁（角色）",
-        "where": "在哪里",
-        "doing": "在做什么",
-        "detail": "一个特别细节"
+        "who": "名字",
+        "where": "地点",
+        "doing": "动作",
+        "detail": "外形描述"
       },
       "starter": {
-        "who": "小狐阿亮",
-        "where": "灵感岛灯塔边",
-        "doing": "给朋友送星光卡片",
-        "detail": "卡片会轻轻发光"
+        "who": "小狐浪花",
+        "where": "潮汐池",
+        "doing": "慢慢游",
+        "detail": "叫小狐浪花，橙色身体，特别细长，超长的飘带尾巴，尾巴尖会闪一下"
       }
     },
-    "generate": {
-      "artifact": "story_pages",
-      "page_count": 3,
-      "max_revisions": 3,
-      "system_style": "温馨、适龄 8-10 岁、无暴力恐怖、短句"
-    },
     "reflect": {
-      "prompt": "用一句话告诉家长：这节课你学到了什么？",
-      "placeholder": "例如：要把谁、在哪里、做什么说清楚"
+      "prompt": "用一句话告诉家长：你怎么知道 AI 听懂了（或还在猜）？",
+      "placeholder": "例如：我改了尾巴的标记，它真的变了；我选了更闪的那只"
     }
   }
 }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+  <g id="part-body-sparkray">
+    <path fill="#7dd3c0" stroke="#1a2e28" stroke-width="2.2" stroke-linejoin="round"
+      d="M48 60 L10 52 L18 60 L10 68 Z"/>
+    <path fill="#7dd3c0" stroke="#1a2e28" stroke-width="2.2" stroke-linejoin="round"
+      d="M100 60 L150 52 L138 60 L150 68 Z"/>
+    <path fill="#5eb8a8" stroke="#1a2e28" stroke-width="2.2" stroke-linejoin="round"
+      d="M22 60 C40 42, 90 40, 128 60 C90 80, 40 78, 22 60 Z"/>
+    <path fill="none" stroke="#1a2e28" stroke-width="2" opacity="0.4"
+      d="M30 60 Q78 48 120 60 M30 60 Q78 72 120 60"/>
+    <ellipse fill="#a8efe0" opacity="0.3" cx="70" cy="56" rx="22" ry="9"/>
+  </g>
+</svg>

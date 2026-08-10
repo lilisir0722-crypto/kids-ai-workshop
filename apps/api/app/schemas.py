@@ -41,6 +41,7 @@ class WorkCreateRequest(BaseModel):
     title: str
     pages: list[dict[str, Any]] = Field(default_factory=list)
     prompt_text: str = ""
+    comparison: dict[str, Any] | None = None
 
 
 class WorkPublicResponse(BaseModel):

@@ -29,7 +29,7 @@ def test_create_and_get_work(client):
     assert body["title"] == "小狐阿亮的星光卡片"
     assert len(body["pages"]) == 3
     assert body["child_display_name"] == "乐乐"
-    assert body["knowledge_point"] == "线索越清楚，结果越稳"
+    assert body["knowledge_point"] == "指令越具体，潮汐池里的它越像你想的"
     assert body["lesson_id"] == "lesson_01"
 
 
@@ -53,7 +53,7 @@ def test_generate_points_awarded_once(client):
     assert progress.json()["points_earned"] == 2
 
 
-def test_parent_summary(client):
+def test_parent_summary_from_creature(client):
     client.post(
         "/sessions/lesson_01/advance",
         json={"stage": "teach", "child_id": 1},
@@ -64,44 +64,48 @@ def test_parent_summary(client):
             "stage": "practice",
             "child_id": 1,
             "practice": {
-                "who": "小狐阿亮",
+                "who": "小狐浪花",
                 "where": "灯塔边",
-                "doing": "送卡片",
-                "detail": "会发光",
+                "doing": "追光",
+                "detail": "尾巴闪",
             },
         },
     )
-    # skip generate advance; save work then set reflection via advance reflect after generate
-    client.post(
-        "/sessions/lesson_01/advance",
-        json={"stage": "generate", "child_id": 1},
-    )
+    gen = client.post(
+        "/generate/creature",
+        json={
+            "who": "小狐浪花",
+            "where": "灯塔边",
+            "doing": "追光",
+            "detail": "尾巴闪",
+        },
+    ).json()
     create = client.post(
-        "/works",
+        "/creatures",
         json={
             "child_id": 1,
             "lesson_id": "lesson_01",
-            "title": "小狐阿亮的星光卡片",
-            "pages": _sample_pages(),
-            "prompt_text": "",
+            "who": "小狐浪花",
+            "where": "灯塔边",
+            "doing": "追光",
+            "detail": "尾巴闪",
+            "appearance": gen["appearance"],
+            "clarity_score": gen["clarity_score"],
+            "prompt_text": gen["prompt_text"],
         },
     )
-    work_id = create.json()["id"]
-    client.post(
-        "/sessions/lesson_01/advance",
-        json={
-            "stage": "reflect",
-            "child_id": 1,
-            "reflection": "要把谁、在哪里、做什么说清楚",
-        },
-    )
+    creature_id = create.json()["id"]
 
     summary = client.get("/parent/summary", params={"child_id": 1})
     assert summary.status_code == 200
     items = summary.json()
     assert len(items) >= 1
-    item = next(i for i in items if i["work_id"] == work_id)
-    assert item["built"] == "《小狐阿亮的星光卡片》故事页"
-    assert item["practiced"] == "说具体：线索越清楚，结果越稳"
-    assert item["reflection"] == "要把谁、在哪里、做什么说清楚"
+    item = next(i for i in items if i["work_id"] == creature_id)
+    assert "小狐浪花" in item["built"]
+    assert "说清楚分" in item["built"]
+    assert item["practiced"] == "给 AI 说具体：指令越具体，潮汐池里的它越像你想的"
     assert item["lesson_id"] == "lesson_01"
+    assert item.get("kind") == "creature"
+
+    progress = client.get("/sessions/lesson_01", params={"child_id": 1})
+    assert progress.json()["stage"] == "done"

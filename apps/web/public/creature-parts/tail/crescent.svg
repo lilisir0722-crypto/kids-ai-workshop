@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -50 90 100">
+<g id="part-tail-crescent">
+      <path fill="{fin}" opacity="0.4" ${STROKE}
+        d="M0 -22 Q54 0 0 22 Q30 0 0 -22 Z"/>
+      <path fill="{fin}" ${STROKE}
+        d="M0 -16 Q44 0 0 16 Q24 0 0 -16 Z"/>
+    </g>
+</svg>

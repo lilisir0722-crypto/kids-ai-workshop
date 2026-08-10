@@ -3,14 +3,16 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { PromptCompare } from "@/components/PromptCompare";
 import { StoryBook } from "@/components/StoryBook";
 import { apiGet } from "@/lib/api";
-import type { StoryPage } from "@/lib/types";
+import type { StoryComparison, StoryPage } from "@/lib/types";
 
 type WorkPublic = {
   id: string;
   title: string;
   pages: StoryPage[];
+  comparison?: StoryComparison | null;
   child_display_name: string;
   knowledge_point: string;
   reflection: string;
@@ -70,7 +72,7 @@ export default function WorkPage() {
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-foam/30 via-paper to-sand/40 text-ink">
-      <div className="mx-auto max-w-2xl px-6 py-10">
+      <div className="mx-auto max-w-2xl space-y-8 px-6 py-10">
         <Link
           href="/"
           className="text-sm font-medium text-sea-deep/80 hover:text-sea-deep"
@@ -78,9 +80,9 @@ export default function WorkPage() {
           ← 灵感岛
         </Link>
 
-        <header className="mt-6 mb-8">
+        <header>
           <p className="text-sm text-ink/60">
-            {work.child_display_name} 的创作
+            {work.child_display_name} 指挥 AI 的创作
           </p>
           <h1 className="font-display mt-1 text-3xl sm:text-4xl">{work.title}</h1>
           <p className="mt-3 text-sm text-ink/65">
@@ -88,15 +90,19 @@ export default function WorkPage() {
           </p>
         </header>
 
-        <StoryBook pages={work.pages} />
+        {work.comparison ? (
+          <PromptCompare comparison={work.comparison} />
+        ) : null}
+
+        <StoryBook pages={work.pages} title="带封面故事书" />
 
         {work.reflection ? (
-          <p className="mt-6 rounded-2xl bg-sand/40 px-4 py-3 text-sm text-ink/80">
+          <p className="rounded-2xl bg-sand/40 px-4 py-3 text-sm text-ink/80">
             孩子说：{work.reflection}
           </p>
         ) : null}
 
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3">
           <button
             type="button"
             onClick={copyLink}
@@ -112,7 +118,7 @@ export default function WorkPage() {
           </Link>
         </div>
 
-        {error ? <p className="mt-4 text-sm text-red-700">{error}</p> : null}
+        {error ? <p className="text-sm text-red-700">{error}</p> : null}
       </div>
     </main>
   );

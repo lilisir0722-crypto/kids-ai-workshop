@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -50 90 100">
+<g id="part-tail-forked">
+      <path fill="{fin}" opacity="0.4" ${STROKE} d="M0 0 L56 -36 L16 0 L56 36 Z"/>
+      <path fill="{fin}" ${STROKE} d="M0 0 L48 -28 L14 0 Z"/>
+      <path fill="{fin}" ${STROKE} d="M0 0 L48 28 L14 0 Z"/>
+    </g>
+</svg>

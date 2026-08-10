@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+<g id="part-body-bubbler">
+      <circle fill="{glow}" opacity="0.28" cx="74" cy="58" r="50"/>
+      <circle fill="{body}" ${STROKE} cx="74" cy="58" r="40"/>
+      <path fill="{fin}" ${STROKE} opacity="0.85"
+        d="M40 84 Q74 118 108 84 Q74 98 40 84 Z"/>
+      <circle fill="{glow}" opacity="0.4" cx="58" cy="46" r="14"/>
+      <circle fill="#ffffff" opacity="0.35" cx="56" cy="44" r="6"/>
+    </g>
+</svg>

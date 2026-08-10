@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-API_BASE="${API_BASE:-http://localhost:8000}"
+API_BASE="${API_BASE:-http://localhost:8010}"
 
 echo "==> GET /health"
 curl -sf "$API_BASE/health" | grep -q '"ok"[[:space:]]*:[[:space:]]*true'

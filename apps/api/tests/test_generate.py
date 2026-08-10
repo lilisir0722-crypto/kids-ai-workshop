@@ -1,4 +1,4 @@
-def test_generate_story_three_pages(client):
+def test_generate_story_four_pages_with_comparison(client):
     r = client.post(
         "/generate/story",
         json={
@@ -11,9 +11,19 @@ def test_generate_story_three_pages(client):
         },
     )
     assert r.status_code == 200
-    pages = r.json()["pages"]
-    assert len(pages) == 3
-    assert all("body" in p for p in pages)
+    body = r.json()
+    pages = body["pages"]
+    assert len(pages) == 4
+    assert all("body" in p and "title" in p for p in pages)
+    assert "小狐阿亮" in pages[0]["body"]
+    assert pages[0]["mood"] == "cover"
+    assert pages[0]["art"] == "fox"
+    assert body["cover_art"] == "fox"
+    cmp_ = body["comparison"]
+    assert cmp_["vague_prompt"] == "做个故事"
+    assert "瞎猜" in cmp_["vague_output"]
+    assert "小狐阿亮" in cmp_["specific_prompt"]
+    assert "灵感岛沙滩" in cmp_["specific_output"]
 
 
 def test_blocked_words_rejected(client):

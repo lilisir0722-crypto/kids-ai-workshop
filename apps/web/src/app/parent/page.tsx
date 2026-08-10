@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { GuestGate } from "@/components/GuestGate";
+import { LeadCapture } from "@/components/LeadCapture";
 import { apiGet } from "@/lib/api";
+import { loadSession, type GuestSession } from "@/lib/session";
 
 type SummaryItem = {
   built: string;
@@ -10,17 +13,22 @@ type SummaryItem = {
   reflection: string;
   work_id: string;
   lesson_id: string;
+  kind?: string;
 };
 
-const CHILD_ID = 1;
-
 export default function ParentPage() {
+  const [guest, setGuest] = useState<GuestSession | null>(null);
   const [items, setItems] = useState<SummaryItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    setGuest(loadSession());
+  }, []);
+
+  useEffect(() => {
+    if (!guest) return;
     let cancelled = false;
-    apiGet<SummaryItem[]>(`/parent/summary?child_id=${CHILD_ID}`)
+    apiGet<SummaryItem[]>(`/parent/summary?child_id=${guest.child_id}`)
       .then((data) => {
         if (!cancelled) setItems(data);
       })
@@ -32,7 +40,7 @@ export default function ParentPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [guest]);
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-paper via-sand/30 to-foam/25 text-ink">
@@ -52,17 +60,26 @@ export default function ParentPage() {
           </p>
         </header>
 
-        {error ? (
+        {!guest ? (
+          <GuestGate
+            title="打开这份学习证明"
+            subtitle="请用上课时同一浏览器；若还没上过课，取名后去体验第 1 课。"
+            ctaLabel="打开证明"
+            onReady={setGuest}
+          />
+        ) : null}
+
+        {guest && error ? (
           <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
             {error}
           </p>
         ) : null}
 
-        {items === null && !error ? (
+        {guest && items === null && !error ? (
           <p className="text-ink/60">正在整理学习记录…</p>
         ) : null}
 
-        {items && items.length === 0 ? (
+        {guest && items && items.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-sea/25 bg-paper/70 px-5 py-8">
             <p className="text-ink/80">还没有完成的作品记录。</p>
             <Link
@@ -74,16 +91,14 @@ export default function ParentPage() {
           </div>
         ) : null}
 
-        {items && items.length > 0 ? (
+        {guest && items && items.length > 0 ? (
           <ol className="space-y-6">
             {items.map((item) => (
               <li
                 key={item.work_id}
                 className="border-b border-sand-deep/40 pb-6 last:border-none"
               >
-                <p className="font-display text-xl text-sea-deep">
-                  {item.built}
-                </p>
+                <p className="font-display text-xl text-sea-deep">{item.built}</p>
                 <dl className="mt-4 space-y-3 text-sm leading-relaxed">
                   <div>
                     <dt className="font-medium text-ink/50">做了什么</dt>
@@ -103,7 +118,11 @@ export default function ParentPage() {
                   </div>
                 </dl>
                 <Link
-                  href={`/work/${item.work_id}`}
+                  href={
+                    item.kind === "creature"
+                      ? `/creature/${item.work_id}`
+                      : `/work/${item.work_id}`
+                  }
                   className="mt-4 inline-block text-sm font-medium text-sea underline-offset-2 hover:underline"
                 >
                   查看作品 →
@@ -111,6 +130,16 @@ export default function ParentPage() {
               </li>
             ))}
           </ol>
+        ) : null}
+
+        {guest ? (
+          <div className="mt-10">
+            <LeadCapture
+              childId={guest.child_id}
+              displayName={guest.display_name}
+              source="parent_page"
+            />
+          </div>
         ) : null}
       </div>
     </main>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+  <g id="part-body-tidekit">
+    <path fill="#5eb8a8" stroke="#1a2e28" stroke-width="2.2" stroke-linejoin="round"
+      d="M22 60 C24 36, 52 28, 88 34 C108 38, 122 48, 126 60 C122 72, 108 84, 88 86 C52 92, 24 84, 22 60 Z"/>
+    <ellipse fill="#a8efe0" opacity="0.35" cx="70" cy="48" rx="22" ry="8"/>
+    <path fill="none" stroke="#1a2e28" stroke-width="1.6" opacity="0.35"
+      d="M40 48 Q72 40 100 56"/>
+  </g>
+</svg>

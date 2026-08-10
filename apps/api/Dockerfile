@@ -5,7 +5,9 @@ WORKDIR /app
 COPY pyproject.toml ./
 COPY app ./app
 
-RUN pip install --no-cache-dir -e .
+RUN pip install --no-cache-dir -e . && mkdir -p /app/data
+
+ENV DATABASE_URL=sqlite:///./data/kids_ai.db
 
 EXPOSE 8000
 

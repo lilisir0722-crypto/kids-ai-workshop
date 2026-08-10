@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -50 90 100">
+<g id="part-tail-fan">
+      <path fill="{fin}" opacity="0.4" ${STROKE}
+        d="M0 0 Q16 -42 52 -46 Q28 0 52 46 Q16 42 0 0 Z"/>
+      <path fill="{fin}" ${STROKE}
+        d="M0 0 Q14 -34 46 -38 Q24 0 46 38 Q14 34 0 0 Z"/>
+      <path fill="none" stroke="#1a2e28" stroke-width="1.8" opacity="0.55"
+        d="M8 0 L44 -24 M8 0 L48 0 M8 0 L44 24"/>
+    </g>
+</svg>

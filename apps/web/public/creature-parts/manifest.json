@@ -1,0 +1,30 @@
+{
+  "viewBox": "0 0 160 120",
+  "source": "apps/web/src/lib/creatureParts/catalog.ts",
+  "note": "Runtime uses inline catalog for SSR-safe paint; SVG files below are editable mirrors.",
+  "anchors": {
+    "tail": [110, 60],
+    "finUpper": [54, 48],
+    "finLower": [54, 72],
+    "crest": [72, 28]
+  },
+  "body": {
+    "tidekit": "body/tidekit.svg",
+    "sparkray": "body/sparkray.svg",
+    "shellfin": "body/shellfin.svg",
+    "lantern": "body/lantern.svg",
+    "bubbler": "body/bubbler.svg"
+  },
+  "tail": {
+    "triangle": "tail/triangle.svg",
+    "fan": "tail/fan.svg",
+    "crescent": "tail/crescent.svg",
+    "forked": "tail/forked.svg",
+    "ribbon": "tail/ribbon.svg"
+  },
+  "fin": {
+    "small": "fin/small.svg",
+    "medium": "fin/medium.svg",
+    "large": "fin/large.svg"
+  }
+}

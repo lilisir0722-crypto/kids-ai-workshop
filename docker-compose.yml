@@ -1,20 +1,39 @@
-# Browser calls the API on the host at localhost:8000 (port published below).
-# NEXT_PUBLIC_* is baked at web build time for client-side fetches.
+# Soft-launch stack. Set secrets via environment or a .env next to this file.
+#
+#   export NEXT_PUBLIC_API_BASE=https://api.your-domain.com
+#   export CORS_ORIGINS=https://your-domain.com
+#   docker compose up -d --build
+#
 services:
   api:
     build:
       context: ./apps/api
     ports:
-      - "8000:8000"
+      - "8010:8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:///./data/kids_ai.db}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3100,http://127.0.0.1:3100}
+      CREATURE_GEN_MODE: ${CREATURE_GEN_MODE:-llm}
+      LLM_API_BASE: ${LLM_API_BASE:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-flash}
+      LLM_MODEL_FLASH: ${LLM_MODEL_FLASH:-deepseek-v4-flash}
+      LLM_MODEL_PRO: ${LLM_MODEL_PRO:-deepseek-v4-pro}
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-1}
+    volumes:
+      - api_data:/app/data
 
   web:
     build:
       context: ./apps/web
       args:
-        NEXT_PUBLIC_API_BASE: http://localhost:8000
+        NEXT_PUBLIC_API_BASE: ${NEXT_PUBLIC_API_BASE:-http://localhost:8010}
     ports:
-      - "3000:3000"
+      - "3100:3000"
     depends_on:
       - api
     environment:
-      NEXT_PUBLIC_API_BASE: http://localhost:8000
+      NEXT_PUBLIC_API_BASE: ${NEXT_PUBLIC_API_BASE:-http://localhost:8010}
+
+volumes:
+  api_data:

@@ -13,6 +13,14 @@ from app.services.progress import STAGE_POINTS, next_stage
 router = APIRouter(prefix="/sessions", tags=["sessions"])
 
 
+def _normalize_legacy_stage(progress: LessonProgress) -> None:
+    """Map removed steps onto the current teach → practice → done path."""
+    if progress.stage == "generate":
+        progress.stage = "practice"
+    elif progress.stage == "reflect":
+        progress.stage = "done"
+
+
 def _get_or_create_progress(
     db: Session, *, child_id: int, lesson_id: str
 ) -> LessonProgress:
@@ -32,6 +40,30 @@ def _get_or_create_progress(
 @router.get("/{lesson_id}")
 def get_session(lesson_id: str, child_id: int = 1, db: Session = Depends(get_db)):
     progress = _get_or_create_progress(db, child_id=child_id, lesson_id=lesson_id)
+    _normalize_legacy_stage(progress)
+    db.commit()
+    db.refresh(progress)
+    return {
+        "stage": progress.stage,
+        "points_earned": progress.points_earned,
+        "practice_json": progress.practice_json,
+        "reflection": progress.reflection,
+    }
+
+
+@router.post("/{lesson_id}/reset")
+def reset_session(
+    lesson_id: str,
+    child_id: int = 1,
+    db: Session = Depends(get_db),
+):
+    """Restart lesson from teach (demo / retry)."""
+    progress = _get_or_create_progress(db, child_id=child_id, lesson_id=lesson_id)
+    progress.stage = "teach"
+    progress.points_earned = 0
+    progress.practice_json = "{}"
+    progress.reflection = ""
+    progress.updated_at = datetime.utcnow()
     db.commit()
     db.refresh(progress)
     return {
@@ -51,6 +83,7 @@ def advance_session(
     progress = _get_or_create_progress(
         db, child_id=body.child_id, lesson_id=lesson_id
     )
+    _normalize_legacy_stage(progress)
     if body.stage != progress.stage:
         raise HTTPException(
             status_code=400,
